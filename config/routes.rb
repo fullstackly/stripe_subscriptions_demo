@@ -12,6 +12,10 @@ Rails.application.routes.draw do
   # Devise user routes
   devise_for :users
 
+  resource :subscription, only: [:show, :create, :destroy]
+
+  post "/stripe/webhook", to: "stripe_webhooks#receive"
+
   # Defines the root path route ("/")
   root "home#index"
 end

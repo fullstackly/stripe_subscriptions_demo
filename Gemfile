@@ -19,6 +19,7 @@ gem "jbuilder"
 
 # Authentication
 gem "devise"
+gem "stripe"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"
@@ -55,6 +56,8 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+  # Load local environment variables from .env in development/test
+  gem "dotenv-rails", groups: [:development, :test]
 end
 
 group :development do

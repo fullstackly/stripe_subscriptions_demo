@@ -3,6 +3,7 @@
 
   <% if user_signed_in? %>
     <p>Signed in as <%= current_user.email %></p>
+    <p><%= link_to "Manage subscription", subscription_path %></p>
   <% else %>
     <p>
       <%= link_to "Sign up", new_user_registration_path %> |

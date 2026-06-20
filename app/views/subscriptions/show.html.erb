@@ -1,0 +1,67 @@
+<div class="container">
+  <h2>Subscription</h2>
+
+  <% if @subscribed %>
+    <p>Status: <strong><%= current_user.stripe_subscription_status || "subscribed" %></strong></p>
+    <%= button_to "Unsubscribe", subscription_path, method: :delete, form: { data: { turbo: false } } %>
+  <% else %>
+    <p>Status: <strong>Not Subscribed</strong></p>
+    <%= button_to "Subscribe", subscription_path, method: :post, form: { data: { turbo: false } } %>
+  <% end %>
+
+  <% if @stripe_error %>
+    <p style="color:crimson">Stripe error: <%= @stripe_error %></p>
+  <% end %>
+
+  <% if @stripe_customer %>
+    <h3>Customer</h3>
+    <p>ID: <%= @stripe_customer.id %> — Email: <%= @stripe_customer.email %></p>
+
+    <h4>Payment Methods</h4>
+    <% if @payment_methods.present? %>
+      <ul>
+        <% @payment_methods.each do |pm| %>
+          <li><%= pm.id %> — <%= pm.card.brand %> ending <%= pm.card.last4 %> (exp <%= pm.card.exp_month %>/<%= pm.card.exp_year %>)</li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No payment methods.</p>
+    <% end %>
+
+    <h4>Invoices</h4>
+    <% if @invoices.present? %>
+      <ul>
+        <% @invoices.each do |inv| %>
+          <li>
+            <strong><%= inv.id %></strong>
+            status=<%= inv.status %>
+            amount_due=<%= number_to_currency((inv.amount_due || 0).to_f/100) %>
+            paid_amount=<%= number_to_currency((inv.amount_paid || 0).to_f/100) %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No invoices.</p>
+    <% end %>
+
+    <h4>Checkout Sessions</h4>
+    <% if @checkout_sessions.present? %>
+      <ul>
+        <% @checkout_sessions.each do |s| %>
+          <li>
+            <strong><%= s[:id] %></strong> mode=<%= s[:mode] %> payment_status=<%= s[:payment_status] %>
+            <% if s[:amount_total] %> amount=<%= number_to_currency(s[:amount_total].to_f/100) %><% end %>
+            <% if s[:subscription].present? %>
+              — subscription=<%= s[:subscription] %>
+            <% end %>
+            <% if s[:url].present? && s[:payment_status] != "paid" %>
+              — <a href="<%= s[:url] %>" target="_blank">Complete payment</a>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p>No checkout sessions.</p>
+    <% end %>
+  <% end %>
+</div>
