@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Stripe Subscriptions Demo" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Stripe Subscriptions Demo">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header style="padding:12px;border-bottom:1px solid #eee;">
+      <% if user_signed_in? %>
+        Signed in as <%= current_user.email %> |
+        <%= link_to "Edit account", edit_user_registration_path %> |
+        <%= button_to "Logout", destroy_user_session_path, method: :delete, form: { style: "display:inline" } %>
+      <% else %>
+        <%= link_to "Sign up", new_user_registration_path %> |
+        <%= link_to "Log in", new_user_session_path %>
+      <% end %>
+    </header>
+    <% flash.each do |key, message| %>
+      <p class="<%= key %>" style="margin:8px 12px"><%= message %></p>
+    <% end %>
+    <%= yield %>
+  </body>
+</html>
