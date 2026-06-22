@@ -16,6 +16,8 @@ Rails.application.routes.draw do
 
   post "/stripe/webhook", to: "stripe_webhooks#receive"
 
+  post "/login", to: "api/authentication#login"
+
   # Defines the root path route ("/")
   root "home#index"
 end
